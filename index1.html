@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CHECKING1</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #000;
+            font-family: 'Poppins', Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Picture Background */
+        #bg-picture {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -3;
+        }
+
+        /* Dark overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 0, 10, 0.55);
+            z-index: -2;
+        }
+
+        /* Main Content */
+        .content {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 45px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 8px rgba(255, 220, 235, 0.15);
+            animation: fadeIn 1.5s ease;
+        }
+
+        h2 {
+            color: rgb(255, 3, 238);
+            font-size: 20px;
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+
+        /* Password Card */
+        .password-card {
+            width: 100%;
+            max-width: 370px;
+            padding: 35px 25px;
+            border-radius: 25px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255, 255, 255, 0.16),
+                    rgba(255, 192, 220, 0.07)
+                );
+
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+
+            border: 1px solid rgba(255, 220, 240, 0.35);
+
+            box-shadow:
+                0 0 30px rgba(255, 105, 180, 0.18),
+                inset 0 0 25px rgba(255, 255, 255, 0.05);
+
+            animation: cardAppear 1s ease;
+        }
+
+        .password-card h3 {
+            color: #ffe6f2;
+            font-size: 22px;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .password-card p {
+            color: #f5dce9;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        /* Textured Password Input */
+        .password-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        #password {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 15px;
+
+            outline: none;
+
+            border: 1px solid rgba(255, 220, 240, 0.5);
+
+            color: #fff;
+            font-size: 22px;
+            letter-spacing: 12px;
+            text-align: center;
+
+            background:
+                radial-gradient(
+                    circle at 20% 30%,
+                    rgba(255, 255, 255, 0.18),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 80% 70%,
+                    rgba(255, 170, 210, 0.2),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    #34212f,
+                    #211724,
+                    #3b2434
+                );
+
+            box-shadow:
+                inset 0 0 20px rgba(255, 170, 210, 0.12),
+                0 0 15px rgba(255, 182, 213, 0.1);
+
+            transition: 0.3s ease;
+        }
+
+        #password::placeholder {
+            color: #e8c5d7;
+            letter-spacing: 3px;
+            font-size: 13px;
+        }
+
+        #password:focus {
+            border-color: #ffd9ec;
+
+            box-shadow:
+                0 0 20px rgba(255, 182, 213, 0.4),
+                inset 0 0 20px rgba(255, 170, 210, 0.15);
+
+            transform: scale(1.02);
+        }
+
+        /* Pinkish White Button */
+        #unlock-btn {
+            width: 100%;
+            padding: 15px;
+
+            border: 1px solid #fff0f7;
+            border-radius: 15px;
+
+            background: linear-gradient(
+                135deg,
+                #fff5fa,
+                #ffd8e9,
+                #fff0f7
+            );
+
+            color: #9c5475;
+
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 5px 20px rgba(255, 182, 213, 0.25);
+
+            transition: all 0.3s ease;
+        }
+
+        #unlock-btn:hover {
+            transform: translateY(-3px);
+
+            background: linear-gradient(
+                135deg,
+                #ffffff,
+                #ffe5f1,
+                #ffffff
+            );
+
+            box-shadow:
+                0 8px 30px rgba(255, 182, 213, 0.45);
+        }
+
+        #unlock-btn:active {
+            transform: scale(0.96);
+        }
+
+        /* Error Message */
+        #message {
+            min-height: 25px;
+            margin-top: 18px;
+            margin-bottom: 0;
+
+            color: #ffb6d5;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Wrong Password Shake */
+        .shake {
+            animation: shake 0.45s ease;
+        }
+
+        .wrong {
+            border-color: #ff709f !important;
+
+            box-shadow:
+                0 0 25px rgba(255, 60, 120, 0.5),
+                inset 0 0 20px rgba(255, 60, 120, 0.2) !important;
+        }
+
+        /* Correct Password */
+        .success {
+            animation: successGlow 0.8s ease;
+        }
+
+        /* Animations */
+        @keyframes shake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+
+            20%, 60% {
+                transform: translateX(-10px);
+            }
+
+            40%, 80% {
+                transform: translateX(10px);
+            }
+        }
+
+        @keyframes successGlow {
+            0% {
+                box-shadow: 0 0 0 rgba(255, 182, 213, 0);
+            }
+
+            50% {
+                box-shadow: 0 0 50px rgba(255, 182, 213, 0.8);
+            }
+
+            100% {
+                box-shadow: 0 0 0 rgba(255, 182, 213, 0);
+            }
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 16px;
+            }
+
+            .password-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Picture Background -->
+    <img src="" id="bg-picture" alt="Background picture">
+
+    <!-- Main Content -->
+    <div class="content">
+
+        <h1>THE MAIN SURPRISE IS STILL WAITING ♾️</h1>
+
+        <h2>ONE STEP AWAY BABYYY 🧸</h2>
+
+        <!-- Password Card -->
+        <div class="password-card" id="password-card">
+
+            <h3>Something Special</h3>
+
+            <p>Enter the secret password to unlock</p>
+
+            <div class="password-box">
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter password"
+                    maxlength="3"
+                    inputmode="numeric"
+                    autocomplete="off"
+                >
+
+            </div>
+
+            <button id="unlock-btn" onclick="checkPassword()">
+                click if you want
+            </button>
+
+            <p id="message"></p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function checkPassword() {
+
+            const password = document.getElementById("password");
+            const card = document.getElementById("password-card");
+            const message = document.getElementById("message");
+
+            if (password.value === "264") {
+
+                message.innerText = "Opening your surprise... 💗";
+
+                card.classList.remove("shake", "wrong");
+                card.classList.add("success");
+
+                setTimeout(function() {
+
+                    window.location.href = "https://www.instagram.com/dipa_roy.78/";
+
+                }, 900);
+
+            } else {
+
+                message.innerText = "Oops! That's not the secret password 💗";
+
+                password.classList.add("wrong");
+
+                card.classList.remove("shake");
+
+                // Restart the shake animation
+                void card.offsetWidth;
+
+                card.classList.add("shake");
+
+                // Clear password after animation
+                setTimeout(function() {
+
+                    password.value = "";
+                    password.focus();
+
+                    password.classList.remove("wrong");
+                    card.classList.remove("shake");
+
+                }, 600);
+
+            }
+
+        }
+
+        // Press Enter to unlock
+        document.getElementById("password").addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
